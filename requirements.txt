@@ -1,11 +1,11 @@
 --extra-index-url https://download.pytorch.org/whl/cu130
 
-transformers==5.15.0
+transformers>=5.15.0
 accelerate==1.14.0
 diffusers==0.39.0
-spaces==0.51.1
+spaces>=0.51.1
 peft==0.20.0
-gradio==6.22.0
+gradio==6.34.0
 pillow==12.3.0
 huggingface-hub
 opencv-python==5.0.0.93

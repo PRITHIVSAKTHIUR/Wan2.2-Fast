@@ -38,9 +38,9 @@ The application integrates ahead-of-time (AOTI) compilation modules (`cbensimon/
 
 To set up the Wan2.2-Fast environment locally, configure your system according to the specifications below. A modern CUDA-enabled GPU is required.
 
-* **Python Version:** Python **3.12 or above** is required and recommended.
+* **Python Version:** The Hugging Face Space pins Python **3.12**, while `pyproject.toml` declares `requires-python >=3.14` for local `uv` environments (the dependencies support Python 3.12+).
 * **PyTorch Version:** `torch==2.11.0` or above is required for optimal stability and quantization support.
-* **CUDA Version:** **CUDA 13.0** is recommended (`--extra-index-url [https://download.pytorch.org/whl/cu130](https://download.pytorch.org/whl/cu130)`), matching the live Hugging Face Space configuration.
+* **CUDA Version:** **CUDA 13.0** is recommended (`--extra-index-url https://download.pytorch.org/whl/cu130`), matching the live Hugging Face Space configuration.
 
 
 #### **Running with `uv` (Recommended)**
@@ -74,10 +74,10 @@ uv run app.py
 #### **Standard PIP Implementation**
 
 **1. Update Package Manager**
-Upgrade your local package manager:
+Upgrade your local package manager to the pinned version from `pre-requirements.txt`:
 
 ```bash
-pip install pip>=26.1.2
+pip install "pip==26.2.1"
 ```
 
 **2. Install Core Dependencies**
@@ -92,14 +92,14 @@ pip install -r requirements.txt
 ```text
 --extra-index-url https://download.pytorch.org/whl/cu130
 
-transformers==5.15.0
+transformers>=5.15.0
 accelerate==1.14.0
 diffusers==0.39.0
-spaces==0.51.1
+spaces>=0.51.1
 peft==0.20.0
-gradio==6.22.0
+gradio==6.34.0
 pillow==12.3.0
-huggingface-hub>=1.27.0
+huggingface-hub
 opencv-python==5.0.0.93
 torch==2.11.0
 torchvision==0.26.0
